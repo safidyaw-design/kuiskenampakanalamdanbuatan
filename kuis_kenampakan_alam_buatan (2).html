@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuis IPAS Kelas III - Kenampakan Alam dan Buatan</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#183044;background:#eef5fb}*{box-sizing:border-box}body{margin:0;padding:18px;display:grid;min-height:100vh;place-items:center}.app{width:min(100%,520px);background:white;border-radius:22px;padding:24px;box-shadow:0 12px 35px #16324a18}.tag{color:#176b87;font-weight:700;font-size:13px;letter-spacing:.4px}.top{display:flex;justify-content:space-between;gap:10px;align-items:center}.progress{height:8px;background:#e8eef3;border-radius:9px;overflow:hidden;margin:18px 0}.bar{height:100%;width:0;background:#2585a5;transition:width .2s}.question{font-size:21px;line-height:1.4;margin:18px 0}.choice{width:100%;text-align:left;border:2px solid #dce6ed;background:#fff;border-radius:13px;padding:14px;margin:7px 0;font-size:16px;color:#183044}.choice:active{transform:scale(.99)}.choice.selected{border-color:#2585a5;background:#eef9fc}.choice:disabled{opacity:1}.actions{display:flex;justify-content:flex-end;margin-top:18px}.btn{border:0;border-radius:12px;background:#176b87;color:#fff;font-weight:700;padding:13px 20px;font-size:16px}.btn:disabled{opacity:.4}.muted{color:#607486;font-size:14px}.center{text-align:center}.score{font-size:52px;font-weight:800;color:#176b87;margin:12px}.hide{display:none}.feedback{background:#f0f7fa;padding:14px;border-radius:12px;margin-top:14px}
+</style>
+</head>
+<body><main class="app">
+<section id="start" class="center"><div class="tag">MEDIA PEMBELAJARAN IPAS • KELAS III</div><h1>Kuis Kenampakan Alam dan Buatan</h1><p class="muted">Jawablah 5 pertanyaan berikut. Setiap jawaban benar bernilai 20 poin.</p><button class="btn" onclick="begin()">Mulai Kuis</button></section>
+<section id="quiz" class="hide"><div class="top"><span class="tag">KUIS IPAS</span><b id="counter">Soal 1 dari 5</b></div><div class="progress"><div class="bar" id="bar"></div></div><div class="question" id="question"></div><div id="choices"></div><div class="actions"><button class="btn" id="next" disabled onclick="advance()">Lanjut</button></div></section>
+<section id="result" class="hide center"><div class="tag">HASIL KUIS</div><h1>Kuis Selesai!</h1><div class="score" id="score">0</div><h2 id="message"></h2><p id="detail" class="muted"></p><button class="btn" onclick="restart()">Ulangi Kuis</button></section>
+</main>
+<script>
+const data=[
+{q:'Manakah yang termasuk kenampakan alam?',a:['Gunung','Jembatan','Bendungan','Gedung'],c:0},
+{q:'Manakah contoh kenampakan buatan?',a:['Sungai','Danau alami','Waduk','Gunung'],c:2},
+{q:'Apa manfaat sungai bagi kehidupan manusia?',a:['Tempat membuang sampah','Sumber air dan irigasi','Tempat merusak tanaman','Tempat membakar sampah'],c:1},
+{q:'Mengapa manusia membangun bendungan?',a:['Untuk menampung air','Untuk membuat gunung','Untuk menghilangkan sungai','Untuk membuat laut'],c:0},
+{q:'Bagaimana cara menjaga kenampakan alam agar tetap bersih?',a:['Membuang sampah ke sungai','Menebang semua pohon','Membuang limbah sembarangan','Menjaga kebersihan lingkungan'],c:3}
+];let index=0,answers=[];
+function begin(){index=0;answers=[];document.getElementById('start').classList.add('hide');document.getElementById('result').classList.add('hide');document.getElementById('quiz').classList.remove('hide');render()}
+function render(){let d=data[index];document.getElementById('counter').textContent=`Soal ${index+1} dari ${data.length}`;document.getElementById('bar').style.width=`${index/data.length*100}%`;document.getElementById('question').textContent=d.q;let box=document.getElementById('choices');box.innerHTML='';d.a.forEach((v,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>choose(i);box.appendChild(b)});document.getElementById('next').disabled=true;document.getElementById('next').textContent=index===data.length-1?'Lihat Nilai':'Lanjut'}
+function choose(i){answers[index]=i;document.querySelectorAll('.choice').forEach((b,j)=>{b.classList.toggle('selected',j===i);b.disabled=true});document.getElementById('next').disabled=false}
+function advance(){if(index<data.length-1){index++;render()}else finish()}
+function finish(){let correct=data.reduce((n,d,i)=>n+(answers[i]===d.c?1:0),0),score=correct*20;document.getElementById('quiz').classList.add('hide');document.getElementById('result').classList.remove('hide');document.getElementById('bar').style.width='100%';document.getElementById('score').textContent=score;document.getElementById('message').textContent=score>=80?'Hebat!':score>=60?'Bagus!':'Tetap semangat!';document.getElementById('detail').textContent=`Jawaban benar: ${correct} dari 5 soal. Nilai kamu ${score} dari 100.`}
+function restart(){document.getElementById('result').classList.add('hide');document.getElementById('start').classList.remove('hide')}
+</script></body></html>
